@@ -1,6 +1,6 @@
 # OdontoManager
 
-Banco de dados relacional para gerenciamento de um consultório odontológico, desenvolvido como projeto acadêmico da disciplina de Projeto Integrador de Curso II (PIC II), no curso de Engenharia de Computação.
+Banco de dados relacional para gerenciamento de um consultório odontológico, desenvolvido como projeto acadêmico da disciplina de Projeto Interdisciplinar de Computação I (PIC II), no curso de Engenharia de Computação.
 
 O projeto concentra-se na modelagem e implementação física do banco de dados, com foco em integridade referencial, consistência dos dados e suporte aos processos clínicos, administrativos e financeiros de um consultório.
 
@@ -167,6 +167,6 @@ Não inclua fichas, documentos, informações pessoais ou registros reais de pac
 
 ## Contexto acadêmico
 
-Projeto desenvolvido no âmbito do **Projeto Integrador de Curso II (PIC II)**, como parte do curso de **Engenharia de Computação**.
+Projeto desenvolvido no âmbito do **Projeto Interdisciplinar de Computação I (PIC II)**, como parte do curso de **Engenharia de Computação**.
 
 O objetivo da entrega é demonstrar a modelagem e a implementação de um banco de dados relacional, incluindo relacionamentos, restrições de integridade, índices, views e cenários de validação.
