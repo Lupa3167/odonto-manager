@@ -4,7 +4,7 @@ Banco de dados relacional para gerenciamento de um consultório odontológico, d
 
 O projeto concentra-se na modelagem e implementação física do banco de dados, com foco em integridade referencial, consistência dos dados e suporte aos processos clínicos, administrativos e financeiros de um consultório.
 
-> **Escopo acadêmico:** este repositório contém os scripts SQL do banco de dados. O OdontoManager é um protótipo acadêmico, não um sistema clínico pronto para uso em produção. Não utilize dados reais de pacientes.
+> **Escopo acadêmico:** este repositório contém os scripts SQL e a documentação da modelagem do banco de dados. O OdontoManager é um protótipo acadêmico, não um sistema clínico pronto para uso em produção. Não utilize dados reais de pacientes.
 
 ## Tecnologias
 
@@ -47,17 +47,62 @@ As restrições e os relacionamentos ajudam a proteger a consistência dos dados
 - `vw_historico_prescricoes`: histórico de prescrições, situação e quantidade de itens.
 - `vw_estoque_materiais`: quantidade disponível e situação de validade dos materiais.
 
-## Organização dos scripts
+## Diagramas
 
-Os arquivos SQL estão na raiz do repositório e devem ser executados na ordem indicada:
+Os diagramas da modelagem estão reunidos na pasta [`Diagramas/`](./Diagramas/).
+
+### Diagramas principais
+
+**Diagrama Entidade-Relacionamento (DER)**
+
+![Diagrama Entidade-Relacionamento](./Diagramas/OdontoManager_DER_Final.png)
+
+**Diagrama Relacional (DRel)**
+
+![Diagrama Relacional](./Diagramas/OdontoManager_DRel_Final.png)
+
+### Diagramas relacionais por módulo
+
+Os diagramas abaixo detalham partes específicas do modelo relacional:
+
+- [Apoio](./Diagramas/DRel_apoio.png)
+- [Cadastro](./Diagramas/DRel_cadastro.png)
+- [Clínico](./Diagramas/DRel_clinico.png)
+- [Financeiro](./Diagramas/DRel_financeiro.png)
+- [Prescrição](./Diagramas/DRel_prescricao.png)
+
+## Organização do repositório
+
+```text
+odonto-manager/
+├── Diagramas/
+│   ├── OdontoManager_DER_Final.png
+│   ├── OdontoManager_DRel_Final.png
+│   ├── DRel_apoio.png
+│   ├── DRel_cadastro.png
+│   ├── DRel_clinico.png
+│   ├── DRel_financeiro.png
+│   └── DRel_prescricao.png
+├── SQL/
+│   ├── 01_criar_banco.sql
+│   ├── 02_criar_tabelas.sql
+│   ├── 03_criar_indices.sql
+│   ├── 04_criar_views.sql
+│   └── 05_dados_teste_ficticios.sql
+└── README.md
+```
+
+## Organização dos scripts SQL
+
+Os arquivos SQL estão na pasta [`SQL/`](./SQL/) e devem ser executados na ordem indicada:
 
 | Arquivo | Descrição |
 |---|---|
-| [01_criar_banco.sql](./01_criar_banco.sql) | Cria o banco de dados `odontomanager` e seleciona o schema. |
-| [02_criar_tabelas.sql](./02_criar_tabelas.sql) | Cria as 34 tabelas, chaves primárias, relacionamentos e restrições. |
-| [03_criar_indices.sql](./03_criar_indices.sql) | Cria 19 índices adicionais para consultas frequentes. |
-| [04_criar_views.sql](./04_criar_views.sql) | Cria as 5 views de consulta. |
-| [05_dados_teste_ficticios.sql](./05_dados_teste_ficticios.sql) | Insere dados fictícios para validação técnica (opcional). |
+| [01_criar_banco.sql](./SQL/01_criar_banco.sql) | Cria o banco de dados `odontomanager` e seleciona o schema. |
+| [02_criar_tabelas.sql](./SQL/02_criar_tabelas.sql) | Cria as 34 tabelas, chaves primárias, relacionamentos e restrições. |
+| [03_criar_indices.sql](./SQL/03_criar_indices.sql) | Cria 19 índices adicionais para consultas frequentes. |
+| [04_criar_views.sql](./SQL/04_criar_views.sql) | Cria as 5 views de consulta. |
+| [05_dados_teste_ficticios.sql](./SQL/05_dados_teste_ficticios.sql) | Insere dados fictícios para validação técnica (opcional). |
 
 ## Como executar
 
@@ -68,19 +113,19 @@ Os arquivos SQL estão na raiz do repositório e devem ser executados na ordem i
 
 ### Execução pelo terminal
 
-Na pasta em que os scripts foram clonados, execute:
+Na pasta raiz do repositório clonado, execute:
 
 ```bash
-mysql -u root -p < 01_criar_banco.sql
-mysql -u root -p < 02_criar_tabelas.sql
-mysql -u root -p < 03_criar_indices.sql
-mysql -u root -p < 04_criar_views.sql
+mysql -u root -p < SQL/01_criar_banco.sql
+mysql -u root -p < SQL/02_criar_tabelas.sql
+mysql -u root -p < SQL/03_criar_indices.sql
+mysql -u root -p < SQL/04_criar_views.sql
 ```
 
 Para carregar a massa de dados de teste, execute também:
 
 ```bash
-mysql -u root -p < 05_dados_teste_ficticios.sql
+mysql -u root -p < SQL/05_dados_teste_ficticios.sql
 ```
 
 Informe a senha do usuário MySQL quando solicitada. Em instalações com outro usuário, substitua `root` pelo usuário correspondente.
@@ -88,7 +133,7 @@ Informe a senha do usuário MySQL quando solicitada. Em instalações com outro 
 ### Execução pelo MySQL Workbench
 
 1. Abra uma conexão com o MySQL Server 8.4.
-2. Abra cada arquivo SQL no Workbench.
+2. Abra os arquivos da pasta `SQL/` no Workbench.
 3. Execute os scripts de `01` a `04`, respeitando a ordem.
 4. Execute o script `05` somente se desejar carregar os dados fictícios de teste.
 
